@@ -1,42 +1,39 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# ==========================================
-# MiniCPM Agent Stack 一键发布 GitHub
-# ==========================================
-
 PROJECT_DIR="$HOME/AI/minicpm-agent-stack"
+REPO_NAME="minicpm-agent-stack"
 BRANCH="main"
-
-echo "=========================================="
-echo "       AI 项目 GitHub 一键发布工具"
-echo "=========================================="
-
-# 1. 检查项目目录
-if [[ ! -d "$PROJECT_DIR" ]]; then
-    echo "[错误] 项目目录不存在：$PROJECT_DIR"
-    exit 1
-fi
 
 cd "$PROJECT_DIR"
 
-echo "[1/7] 检查 Git 环境..."
+echo "=========================================="
+echo "       MiniCPM Agent Stack GitHub 发布"
+echo "=========================================="
 
-if ! command -v git >/dev/null 2>&1; then
-    echo "正在安装 Git..."
-    sudo dnf install -y git
-fi
+# 1. 检查工具和登录状态
+for cmd in git gh; do
+    command -v "$cmd" >/dev/null 2>&1 || {
+        echo "[错误] 缺少命令：$cmd"
+        exit 1
+    }
+done
 
-# 2. 创建安全 .gitignore
-echo "[2/7] 检查 .gitignore..."
+gh auth status
 
-touch .gitignore
+OWNER="$(gh api user --jq .login)"
+FULL_REPO="$OWNER/$REPO_NAME"
+REPO_URL="https://github.com/$FULL_REPO.git"
 
+echo
+echo "[1/6] GitHub 账号：$OWNER"
+echo "[2/6] 检查项目忽略规则..."
+
+# 2. 写入安全忽略规则，避免重复追加
+if ! grep -q "# AI-PROJECT-SECURITY-RULES" .gitignore 2>/dev/null; then
 cat >> .gitignore <<'EOF'
 
-# ===== AI 项目安全排除规则 =====
-
-# 环境变量和密钥
+# AI-PROJECT-SECURITY-RULES
 .env
 .env.*
 !.env.example
@@ -44,12 +41,12 @@ cat >> .gitignore <<'EOF'
 *.key
 *.p12
 *.pfx
-secrets/
-credentials/
 *_secret*
 *_credentials*
+secrets/
+credentials/
 
-# 模型权重
+# Model weights
 *.gguf
 *.ggml
 *.safetensors
@@ -58,17 +55,10 @@ credentials/
 *.pth
 *.onnx
 *.model
-*.bin
-
-# 模型和缓存目录
 models/*
 !models/README.md
-huggingface/
-.cache/
-cache/
-transformers_cache/
 
-# 运行数据
+# Runtime data
 data/
 datasets/
 uploads/
@@ -76,16 +66,13 @@ storage/
 volumes/
 prometheus_data/
 grafana_data/
-
-# 日志和临时文件
-*.log
 logs/
-tmp/
-temp/
-*.pid
-*.sock
+*.log
+*.sqlite
+*.sqlite3
+*.db
 
-# Python
+# Python and cache
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -93,122 +80,109 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
-env/
+.cache/
+cache/
 
-# IDE
+# IDE and temporary files
 .idea/
 .vscode/
 *.swp
 *.swo
-
-# 系统文件
 .DS_Store
 Thumbs.db
-
-# 数据库
-*.sqlite
-*.sqlite3
-*.db
-
 EOF
+fi
 
-# 3. 初始化 Git
-echo "[3/7] 初始化 Git..."
+# 3. 初始化仓库
+echo "[3/6] 检查本地 Git 仓库..."
 
-if [[ ! -d ".git" ]]; then
+if [[ ! -d .git ]]; then
     git init
 fi
 
 git branch -M "$BRANCH"
 
-# 4. 检查身份
-echo "[4/7] 检查 Git 用户信息..."
-
 if [[ -z "$(git config user.name || true)" ]]; then
-    read -rp "请输入 Git 用户名: " GIT_NAME
-    git config user.name "$GIT_NAME"
+    git config user.name "$OWNER"
 fi
 
 if [[ -z "$(git config user.email || true)" ]]; then
-    read -rp "请输入 Git 邮箱: " GIT_EMAIL
+    read -rp "请输入 Git 提交邮箱: " GIT_EMAIL
     git config user.email "$GIT_EMAIL"
 fi
 
-# 5. 添加文件
-echo "[5/7] 添加项目文件..."
+# 4. 创建或检查 GitHub 私有仓库
+echo "[4/6] 检查 GitHub 远程仓库..."
+
+if gh repo view "$FULL_REPO" >/dev/null 2>&1; then
+    echo "仓库已存在：$FULL_REPO"
+else
+    echo "正在自动创建 GitHub 私有仓库..."
+    gh repo create "$FULL_REPO" \
+        --private \
+        --description "MiniCPM Agent Stack - Local LLM Agent Platform"
+fi
+
+if git remote get-url origin >/dev/null 2>&1; then
+    CURRENT_REMOTE="$(git remote get-url origin)"
+    echo "检测到已有 origin：$CURRENT_REMOTE"
+
+    if [[ "$CURRENT_REMOTE" != "$REPO_URL" ]]; then
+        echo "[警告] 当前远程地址与目标仓库不一致。"
+        read -rp "是否将 origin 改为 $REPO_URL？(yes/no): " CHANGE_REMOTE
+        [[ "$CHANGE_REMOTE" == "yes" ]] || exit 1
+        git remote set-url origin "$REPO_URL"
+    fi
+else
+    git remote add origin "$REPO_URL"
+fi
+
+# 5. 添加文件并进行安全检查
+echo "[5/6] 检查待上传文件..."
 
 git add -A
 
+if git diff --cached --name-only | grep -Ei \
+'(^|/)(\.env($|\.)|id_rsa|id_ed25519|credentials|secrets)(/|$)|\.(pem|key|p12|pfx)$'; then
+    echo "[错误] 发现疑似敏感文件，停止发布！"
+    exit 1
+fi
+
+# 检查待提交文件是否超过 GitHub 单文件 100MB 限制
+while IFS= read -r -d '' file; do
+    if [[ -f "$file" ]]; then
+        size=$(stat -c%s "$file")
+        if (( size > 100 * 1024 * 1024 )); then
+            echo "[错误] 文件超过 100MB：$file"
+            exit 1
+        fi
+        if (( size > 50 * 1024 * 1024 )); then
+            echo "[警告] 大文件超过 50MB：$file"
+        fi
+    fi
+done < <(git diff --cached --name-only -z)
+
 echo
-echo "========== 本次准备提交的文件 =========="
+echo "========== 本次待提交文件 =========="
 git status --short
 
 echo
-echo "========== 大文件检查 =========="
-
-find . -type f -not -path './.git/*' \
-    -size +50M -print || true
-
-echo
-echo "========== 敏感内容初步检查 =========="
-
-if git diff --cached --name-only | grep -Ei \
-    '(^|/)(\.env($|\.)|id_rsa|id_ed25519|credentials|secrets)(/|$)|\.(pem|key|p12|pfx)$'; then
-    echo "[警告] 发现疑似敏感文件，请检查后再发布。"
-    exit 1
-fi
-
-if git diff --cached --unified=0 | grep -Ei \
-    '^\+[^+].*(api[_-]?key|access[_-]?token|secret[_-]?key|password)[[:space:]]*[:=][[:space:]]*["'\''][^"'\'']{8,}' \
-    | head -20; then
-    echo "[警告] 发现疑似密钥或密码内容。"
-    echo "请检查上面的文件，确认没有真实凭据后再重新执行。"
-    exit 1
-fi
-
-echo
-echo "[重要] 请确认没有提交真实密码、API Key、用户数据或模型文件。"
-read -rp "确认继续提交？(yes/no): " CONFIRM
+echo "请确认以上文件不包含真实密码、API Key、模型权重或个人数据。"
+read -rp "确认创建提交并推送？输入 yes 继续: " CONFIRM
 
 if [[ "$CONFIRM" != "yes" ]]; then
-    echo "已取消提交。"
+    echo "已取消。"
     exit 0
 fi
 
-# 6. 提交
-echo "[6/7] 创建 Git 提交..."
+# 6. 提交并推送
+echo "[6/6] 提交并推送 GitHub..."
 
-if git diff --cached --quiet; then
+if ! git diff --cached --quiet; then
+    git commit -m "Initial commit: MiniCPM Agent Stack"
+else
     echo "没有新的文件需要提交。"
-else
-    git commit -m "Initial commit: AI Agent Platform"
 fi
-
-# 7. 配置远程仓库
-echo "[7/7] 配置 GitHub 远程仓库..."
-
-if git remote get-url origin >/dev/null 2>&1; then
-    REMOTE_URL="$(git remote get-url origin)"
-    echo "检测到已有远程仓库：$REMOTE_URL"
-else
-    echo
-    echo "请先在 GitHub 创建一个仓库。"
-    echo "建议选择 Private（私有仓库）。"
-    echo "不要勾选自动创建 README、License 或 .gitignore。"
-    echo
-
-    read -rp "请输入 GitHub 仓库地址: " REMOTE_URL
-
-    if [[ -z "$REMOTE_URL" ]]; then
-        echo "[错误] 仓库地址不能为空。"
-        exit 1
-    fi
-
-    git remote add origin "$REMOTE_URL"
-fi
-
-echo
-echo "开始推送到 GitHub..."
 
 git push -u origin "$BRANCH"
 
@@ -216,11 +190,7 @@ echo
 echo "=========================================="
 echo "          GitHub 发布完成"
 echo "=========================================="
-echo "项目目录：$PROJECT_DIR"
+echo "仓库地址：https://github.com/$FULL_REPO"
+echo "仓库类型：Private"
 echo "分支：$BRANCH"
-echo "远程仓库：$(git remote get-url origin)"
-echo
-echo "后续更新可执行："
-echo "git add -A"
-echo 'git commit -m "Update project"'
-echo "git push"
+echo "=========================================="

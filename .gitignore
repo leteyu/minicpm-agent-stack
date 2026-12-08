@@ -81,3 +81,61 @@ Thumbs.db
 *.sqlite3
 *.db
 
+
+# AI-PROJECT-SECURITY-RULES
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*_secret*
+*_credentials*
+secrets/
+credentials/
+
+# Model weights
+*.gguf
+*.ggml
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.model
+models/*
+!models/README.md
+
+# Runtime data
+data/
+datasets/
+uploads/
+storage/
+volumes/
+prometheus_data/
+grafana_data/
+logs/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Python and cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.cache/
+cache/
+
+# IDE and temporary files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
