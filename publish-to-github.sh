@@ -8,13 +8,14 @@ BRANCH="main"
 cd "$PROJECT_DIR"
 
 echo "=========================================="
-echo "       MiniCPM Agent Stack GitHub 发布"
+echo "       MiniCPM Agent Stack"
+echo "       GitHub 公开仓库一键构建"
 echo "=========================================="
 
-# 1. 检查工具和登录状态
+# 1. 检查环境
 for cmd in git gh; do
     command -v "$cmd" >/dev/null 2>&1 || {
-        echo "[错误] 缺少命令：$cmd"
+        echo "[错误] 缺少工具：$cmd"
         exit 1
     }
 done
@@ -26,14 +27,16 @@ FULL_REPO="$OWNER/$REPO_NAME"
 REPO_URL="https://github.com/$FULL_REPO.git"
 
 echo
-echo "[1/6] GitHub 账号：$OWNER"
-echo "[2/6] 检查项目忽略规则..."
+echo "[1/7] GitHub 账号：$OWNER"
+echo "[2/7] 配置安全忽略规则..."
 
-# 2. 写入安全忽略规则，避免重复追加
+# 2. .gitignore
 if ! grep -q "# AI-PROJECT-SECURITY-RULES" .gitignore 2>/dev/null; then
 cat >> .gitignore <<'EOF'
 
 # AI-PROJECT-SECURITY-RULES
+
+# Environment and credentials
 .env
 .env.*
 !.env.example
@@ -93,8 +96,8 @@ Thumbs.db
 EOF
 fi
 
-# 3. 初始化仓库
-echo "[3/6] 检查本地 Git 仓库..."
+# 3. 初始化 Git
+echo "[3/7] 初始化 Git..."
 
 if [[ ! -d .git ]]; then
     git init
@@ -111,25 +114,36 @@ if [[ -z "$(git config user.email || true)" ]]; then
     git config user.email "$GIT_EMAIL"
 fi
 
-# 4. 创建或检查 GitHub 私有仓库
-echo "[4/6] 检查 GitHub 远程仓库..."
+# 4. 创建 GitHub 公开仓库
+echo "[4/7] 检查 GitHub 仓库..."
 
 if gh repo view "$FULL_REPO" >/dev/null 2>&1; then
     echo "仓库已存在：$FULL_REPO"
+
+    VISIBILITY="$(gh repo view "$FULL_REPO" --json visibility --jq .visibility)"
+
+    if [[ "$VISIBILITY" != "PUBLIC" ]]; then
+        echo "正在将现有仓库调整为公开..."
+        gh repo edit "$FULL_REPO" \
+            --visibility public \
+            --accept-visibility-change-consequences
+    fi
 else
-    echo "正在自动创建 GitHub 私有仓库..."
+    echo "正在创建公开仓库..."
     gh repo create "$FULL_REPO" \
-        --private \
+        --public \
         --description "MiniCPM Agent Stack - Local LLM Agent Platform"
 fi
 
+# 5. 配置远程仓库
+echo "[5/7] 配置 Git 远程地址..."
+
 if git remote get-url origin >/dev/null 2>&1; then
     CURRENT_REMOTE="$(git remote get-url origin)"
-    echo "检测到已有 origin：$CURRENT_REMOTE"
+    echo "当前 origin：$CURRENT_REMOTE"
 
     if [[ "$CURRENT_REMOTE" != "$REPO_URL" ]]; then
-        echo "[警告] 当前远程地址与目标仓库不一致。"
-        read -rp "是否将 origin 改为 $REPO_URL？(yes/no): " CHANGE_REMOTE
+        read -rp "是否将 origin 修改为 $REPO_URL？(yes/no): " CHANGE_REMOTE
         [[ "$CHANGE_REMOTE" == "yes" ]] || exit 1
         git remote set-url origin "$REPO_URL"
     fi
@@ -137,10 +151,17 @@ else
     git remote add origin "$REPO_URL"
 fi
 
-# 5. 添加文件并进行安全检查
-echo "[5/6] 检查待上传文件..."
+# 6. 添加文件和安全检查
+echo "[6/7] 添加项目文件..."
 
 git add -A
+
+echo
+echo "========== 待提交文件 =========="
+git status --short
+
+echo
+echo "========== 敏感文件检查 =========="
 
 if git diff --cached --name-only | grep -Ei \
 '(^|/)(\.env($|\.)|id_rsa|id_ed25519|credentials|secrets)(/|$)|\.(pem|key|p12|pfx)$'; then
@@ -148,35 +169,37 @@ if git diff --cached --name-only | grep -Ei \
     exit 1
 fi
 
-# 检查待提交文件是否超过 GitHub 单文件 100MB 限制
+echo
+echo "========== 大文件检查 =========="
+
 while IFS= read -r -d '' file; do
     if [[ -f "$file" ]]; then
         size=$(stat -c%s "$file")
         if (( size > 100 * 1024 * 1024 )); then
             echo "[错误] 文件超过 100MB：$file"
             exit 1
-        fi
-        if (( size > 50 * 1024 * 1024 )); then
-            echo "[警告] 大文件超过 50MB：$file"
+        elif (( size > 50 * 1024 * 1024 )); then
+            echo "[警告] 文件超过 50MB：$file"
         fi
     fi
 done < <(git diff --cached --name-only -z)
 
 echo
-echo "========== 本次待提交文件 =========="
-git status --short
-
-echo
-echo "请确认以上文件不包含真实密码、API Key、模型权重或个人数据。"
-read -rp "确认创建提交并推送？输入 yes 继续: " CONFIRM
+echo "=========================================="
+echo "即将发布到 GitHub 公开仓库："
+echo "https://github.com/$FULL_REPO"
+echo "=========================================="
+echo "公开仓库意味着任何人都可以查看和克隆。"
+echo "请确认代码中没有密码、API Key、个人数据。"
+read -rp "确认继续？输入 yes: " CONFIRM
 
 if [[ "$CONFIRM" != "yes" ]]; then
-    echo "已取消。"
+    echo "已取消发布。"
     exit 0
 fi
 
-# 6. 提交并推送
-echo "[6/6] 提交并推送 GitHub..."
+# 7. 提交并推送
+echo "[7/7] 提交并推送..."
 
 if ! git diff --cached --quiet; then
     git commit -m "Initial commit: MiniCPM Agent Stack"
@@ -188,9 +211,11 @@ git push -u origin "$BRANCH"
 
 echo
 echo "=========================================="
-echo "          GitHub 发布完成"
+echo "         GitHub 发布成功"
 echo "=========================================="
-echo "仓库地址：https://github.com/$FULL_REPO"
-echo "仓库类型：Private"
+echo "仓库：https://github.com/$FULL_REPO"
+echo "可见性：PUBLIC"
 echo "分支：$BRANCH"
 echo "=========================================="
+
+gh repo view "$FULL_REPO" --web
