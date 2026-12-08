@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《数据结构》学情看板</title>
+<style>
+:root{--ink:#1a1f26;--muted:#5b6472;--line:#e3e7ee;--bg:#f7f8fa;--card:#fff;--blue:#1f6feb;--green:#1a7f37;--amber:#9a6700;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 22px 64px}
+header.top{border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+header.top h1{font-size:26px;margin:0 0 6px}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:#fff}
+h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:4px solid var(--ink)}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:6px 0}
+.muted{color:var(--muted)}.note{color:var(--muted);font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .kv{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.kpi .kl{font-size:12px;color:var(--muted)}
+.kpi .ks{font-size:11px;color:var(--muted);min-height:16px}
+.concl{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:8px 16px;margin:14px 0}
+.concl ol{margin:6px 0;padding-left:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#fbfcfd;font-weight:600;color:#39424e}
+.matrix td{text-align:center;font-variant-numeric:tabular-nums}
+.chart{width:100%;height:auto;display:block}
+.chart .grid{stroke:#eef1f5;stroke-width:1}
+.chart .bar{fill:#c9d6ea}.chart .bar.hi{fill:#1f6feb}
+.chart .val{font-size:11px;fill:#39424e}.chart .lab{font-size:10px;fill:#7a8494}
+.objs{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.orow{display:grid;grid-template-columns:44px 1fr 180px 56px 76px;gap:10px;align-items:center;font-size:12.5px}
+.oid{font-weight:600;color:#1f3a5f}
+.odesc{line-height:1.5}
+.otrack{height:8px;background:#eef2f7;border-radius:999px;overflow:hidden}
+.ofill{height:100%;border-radius:999px;background:#4472c4}
+.ofill.warn{background:#d98b00}.ofill.bad{background:#c0392b}
+.oval{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cbars{margin:2px 0 6px}
+.cbar{display:grid;grid-template-columns:112px 1fr 56px;align-items:center;gap:10px;margin:9px 0}
+.cname{font-size:12px;color:#39424e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrack{background:#eef1f5;border-radius:6px;height:14px;overflow:hidden}
+.cfill{height:100%;background:linear-gradient(90deg,#1f6feb,#7aa7ff);border-radius:6px}
+.cval{font-size:12px;font-weight:600;text-align:right;color:#1f3b63;font-variant-numeric:tabular-nums}
+.finding{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:8px;padding:12px 14px;margin:10px 0;background:#fff}
+.finding.high{border-left-color:var(--red)}.finding.medium{border-left-color:#c98a00}.finding.low{border-left-color:var(--blue)}.finding.info{border-left-color:var(--green)}
+.finding .tag{float:right;font-size:11px;border-radius:999px;padding:1px 9px;color:#fff;background:var(--muted)}
+.finding .tag.high{background:var(--red)}.finding .tag.medium{background:#c98a00}.finding .tag.low{background:var(--blue)}.finding .tag.info{background:var(--green)}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--blue);font-size:13px}
+.evi{margin-top:8px}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.ladder{display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.layer .lsrc{color:var(--muted);font-size:12px}
+.layer .lbadge{font-size:11px;border-radius:999px;padding:1px 9px;border:1px solid var(--line)}
+.lbadge.ok{background:#e9f7ee;color:var(--green);border-color:#bfe6cb}
+.lbadge.warn{background:#fff6e0;color:var(--amber);border-color:#f0d48a}
+.lbadge.off{background:#f3f4f6;color:var(--muted)}
+.need{grid-column:1/3;font-size:12px;color:var(--amber)}
+.limits{font-size:13px;color:var(--muted)}
+.quality{display:grid;grid-template-columns:max-content 1fr;gap:3px 18px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0}
+.quality dt{color:var(--muted);font-size:13px}.quality dd{margin:0;font-size:13px}
+.slider{margin:8px 0;display:grid;grid-template-columns:64px 1fr 66px 16px;align-items:center;gap:8px}
+.slider label{font-size:13px;color:#39424e}
+.slider input[type=range]{width:100%}
+.wnum{width:66px;padding:5px 6px;border:1px solid #cfd6e0;border-radius:6px;font:inherit;text-align:right}
+.wsum{margin:10px 0 0;font-size:13px}
+.wbtns{display:flex;gap:8px;margin-top:8px}
+.wbtns button{padding:6px 14px;border:0;border-radius:8px;background:#2f6fed;color:#fff;font:inherit;cursor:pointer}
+.wbtns button:disabled{background:#b9c6dd;cursor:not-allowed}
+.wbtns button.ghost{background:#fff;color:#2f6fed;border:1px solid #b9c6ff}
+.slider output{font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.wi{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wi .nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wi .nums div{background:#fbfcfd;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.wi .nums b{font-size:20px;display:block}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.tagline{font-size:12px;color:var(--muted)}
+code{background:#f3f5f8;border-radius:4px;padding:0 4px;font-size:12px}
+.caps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;font-size:12px;color:var(--muted)}
+.cap{border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:#fff}
+.cap.k{border-color:var(--ink);color:var(--ink);font-weight:600}
+.evhave{margin:2px 0 4px}
+.ev{display:flex;gap:9px;align-items:center;background:#f2fbf5;border:1px solid #cdebd7;border-radius:8px;padding:7px 10px;margin:5px 0}
+.evdot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.evtx{display:flex;flex-direction:column;line-height:1.35}
+.evtx b{font-size:13px}.evtx span{font-size:11.5px;color:var(--muted)}
+.optbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:9px}
+.sub{font-size:12px;color:var(--muted);font-weight:600;margin:2px 0 5px}
+.sub2{font-weight:400;margin-left:8px;color:#8a93a3}
+.optrow{display:grid;grid-template-columns:1.05fr 1fr auto;gap:8px;align-items:center;padding:4px 2px;border-bottom:1px dotted #eef1f5;font-size:12px}
+.optrow b{font-weight:500;color:#6b7280}.optrow span{color:#8a93a3}
+.optrow em{font-style:normal;font-size:10.5px;color:#8a93a3;border:1px solid var(--line);border-radius:999px;padding:0 7px}
+.qsum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.nums.stale{opacity:.45;transition:opacity .15s}
+.qsum b{font-size:26px}.qsum span{color:var(--muted);font-size:12px}
+.pill{font-size:11.5px;border-radius:999px;padding:2px 10px;border:1px solid transparent}
+.pill.ok{background:#e9f7ee;color:var(--green);border-color:#bfe6cb}
+.pill.warn{background:#fff6e0;color:var(--amber);border-color:#f0d48a}
+.pill.bad{background:#fdecea;color:var(--red);border-color:#f5c2bd}
+.qsec{font-size:11.5px;color:var(--muted);margin:9px 0 2px;padding-top:7px;border-top:1px solid #f0f2f6;display:flex;gap:8px;align-items:baseline}
+.qsec span{font-size:11px;color:#9aa3b2}
+.qlist{display:flex;flex-direction:column}
+.qrow{display:grid;grid-template-columns:112px 1fr;gap:10px;font-size:12.5px;padding:3.5px 0;border-bottom:1px dotted #eef1f5}
+.qrow span{color:var(--muted)}.qrow b{font-weight:500}
+@media print{body{background:#fff}.wrap{max-width:none}.kpi,table,.card,.finding{break-inside:avoid}details{display:block}details>summary{display:none}details>*{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>《数据结构》学情看板</h1>
+<div class="meta">
+<span class="badge">课程：数据结构</span>
+<span class="badge">学期：未填写学期</span>
+<span class="badge">班级：数据结构</span>
+<span class="badge">单班级</span>
+<span class="muted">生成：2026-11-09 13:27</span>
+</div>
+<p class="tagline">本看板为本地单文件，不加载任何外部资源、不上传数据；页面内记录已脱敏（仅编号）。</p>
+<p class="tagline" style="margin-top:4px"><b>数据边界：</b>本次输入：成绩表、知识点得分；未提供：课程大纲、过程性数据、上期结果，页面不呈现对应分析。</p>
+<div class="caps"><span class="cap k">本次分析</span><span class="cap">结果画像</span><span class="cap">结构诊断</span><span class="cap">证据核查</span><span class="cap">What-if 模拟</span><span class="cap">教学处方</span></div>
+</header>
+
+<section class="concl"><b>先看结论</b><ol><li><b>及格线附近出现堆积</b>：5 人（16.67%）总分落在 55-60 分，接近及格线，存在“压线通过/滑落”风险。</li><li><b>分布呈双峰，疑似分层</b>：检测到双峰（间距38.88分, 谷深100.0%），可能反映班级内存在明显分层或不同教学进度。</li></ol></section>
+
+<section><h2>一、总体画像</h2><div class="kpis"><div class="kpi "><div class="kv">30 人</div><div class="kl">纳入统计</div><div class="ks">原始 30 条</div></div><div class="kpi "><div class="kv">69.68</div><div class="kl">平均分</div><div class="ks">中位 71.10</div></div><div class="kpi "><div class="kv">50%</div><div class="kl">及格率</div><div class="ks">不及格 50%</div></div><div class="kpi "><div class="kv">10%</div><div class="kl">优秀率</div><div class="ks">≥90 分</div></div><div class="kpi "><div class="kv">18.35</div><div class="kl">标准差</div><div class="ks">分数离散程度</div></div><div class="kpi "><div class="kv">0.70</div><div class="kl">难度 P</div><div class="ks">均值/100</div></div><div class="kpi "><div class="kv">0.42</div><div class="kl">区分度 D</div><div class="ks">27% 高低分组</div></div><div class="kpi "><div class="kv">L1 · L2</div><div class="kl">证据层级</div><div class="ks">结果 + 结构</div></div></div></section>
+
+<section><h2>二、分布与班级</h2>
+<div class="grid2">
+<div class="card"><h3>成绩分布</h3><svg viewBox="0 0 640 220" class="chart" role="img" aria-label="成绩分布"><line x1="34" y1="10.0" x2="630" y2="10.0" class="grid"/><line x1="34" y1="98.0" x2="630" y2="98.0" class="grid"/><line x1="34" y1="186.0" x2="630" y2="186.0" class="grid"/><rect x="44.7" y="186.0" width="38.1" height="0.0" rx="2" class="bar"><title>0-9：0人</title></rect><text x="63.8" y="182.0" class="val" text-anchor="middle"></text><text x="63.8" y="208" class="lab" text-anchor="middle">0</text><rect x="104.3" y="186.0" width="38.1" height="0.0" rx="2" class="bar"><title>10-19：0人</title></rect><text x="123.4" y="182.0" class="val" text-anchor="middle"></text><text x="123.4" y="208" class="lab" text-anchor="middle">10</text><rect x="163.9" y="186.0" width="38.1" height="0.0" rx="2" class="bar"><title>20-29：0人</title></rect><text x="183.0" y="182.0" class="val" text-anchor="middle"></text><text x="183.0" y="208" class="lab" text-anchor="middle">20</text><rect x="223.5" y="186.0" width="38.1" height="0.0" rx="2" class="bar"><title>30-39：0人</title></rect><text x="242.6" y="182.0" class="val" text-anchor="middle"></text><text x="242.6" y="208" class="lab" text-anchor="middle">30</text><rect x="283.1" y="112.7" width="38.1" height="73.3" rx="2" class="bar"><title>40-49：5人</title></rect><text x="302.2" y="108.7" class="val" text-anchor="middle">5</text><text x="302.2" y="208" class="lab" text-anchor="middle">40</text><rect x="342.7" y="39.3" width="38.1" height="146.7" rx="2" class="bar"><title>50-59：10人</title></rect><text x="361.8" y="35.3" class="val" text-anchor="middle">10</text><text x="361.8" y="208" class="lab" text-anchor="middle">50</text><rect x="402.3" y="186.0" width="38.1" height="0.0" rx="2" class="bar"><title>60-69：0人</title></rect><text x="421.4" y="182.0" class="val" text-anchor="middle"></text><text x="421.4" y="208" class="lab" text-anchor="middle">60</text><rect x="461.9" y="186.0" width="38.1" height="0.0" rx="2" class="bar"><title>70-79：0人</title></rect><text x="481.0" y="182.0" class="val" text-anchor="middle"></text><text x="481.0" y="208" class="lab" text-anchor="middle">70</text><rect x="521.5" y="10.0" width="38.1" height="176.0" rx="2" class="bar"><title>80-89：12人</title></rect><text x="540.6" y="6.0" class="val" text-anchor="middle">12</text><text x="540.6" y="208" class="lab" text-anchor="middle">80</text><rect x="581.1" y="142.0" width="38.1" height="44.0" rx="2" class="bar hi"><title>90-100：3人</title></rect><text x="600.2" y="138.0" class="val" text-anchor="middle">3</text><text x="600.2" y="208" class="lab" text-anchor="middle">90</text><text x="4" y="14" class="lab">人</text><text x="632" y="218" class="lab" text-anchor="end">分数段</text></svg></div>
+<div class="card"><h3>班级均分</h3><p class="muted">单班级数据，无班级对比</p><p class="note" style="margin-top:10px">均分只描述位置，不描述差异是否“显著”；班际差异见下方诊断。</p></div>
+</div></section>
+
+<section><h2>三、结构诊断</h2>
+<div class="card"><h3>分项画像</h3><p class="muted">“与总分相关 r”是分项与加权总分的 Pearson 相关，可作为分项区分度的补充证据；r&lt;0.2 说明该项与整体掌握程度关系弱。“有效人数”为该项有有效成绩的记录数，可能多于“纳入加权统计”人数（后者要求三项齐全）。</p><table class="comp"><thead><tr><th>分项</th><th>占比</th><th>有效人数</th><th>均值</th><th>标准差</th><th>范围</th><th>与总分相关 r</th></tr></thead><tbody><tr><td>平时</td><td>40%</td><td>30</td><td>87.70</td><td>5.78</td><td>78–97</td><td>0.844 <span class='muted'>（强）</span></td></tr><tr><td>期末</td><td>60%</td><td>30</td><td>57.67</td><td>27.41</td><td>21–93</td><td>0.997 <span class='muted'>（强）</span></td></tr></tbody></table></div>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>相关矩阵</h3><table class="matrix"><thead><tr><th></th><th>平时</th><th>期末</th><th>总分</th></tr></thead><tbody><tr><th>平时</th><td style="background:rgba(31,111,235,0.50)">1</td><td style="background:rgba(31,111,235,0.42)">0.80</td><td style="background:rgba(31,111,235,0.43)">0.84</td></tr><tr><th>期末</th><td style="background:rgba(31,111,235,0.42)">0.80</td><td style="background:rgba(31,111,235,0.50)">1</td><td style="background:rgba(31,111,235,0.50)">1.00</td></tr><tr><th>总分</th><td style="background:rgba(31,111,235,0.43)">0.84</td><td style="background:rgba(31,111,235,0.50)">1.00</td><td style="background:rgba(31,111,235,0.50)">1</td></tr></tbody></table><p class="muted" style="font-size:12px">蓝色为正相关，越深越强；样本为分项齐全的记录。</p></div>
+<div class="card"><h3>证据范围</h3><div class="evhave"><div class="sub">本次分析已具备</div><div class="ev"><span class="evdot"></span><div class="evtx"><b>L1 结果性证据</b><span>成绩表（总分/分项）</span></div></div><div class="ev"><span class="evdot"></span><div class="evtx"><b>L2 结构性证据</b><span>分项成绩 + 知识点得分</span></div></div></div><div class="optbox"><div class="sub">可选增强<span class="sub2">不影响本次结论</span></div><div class="optrow"><b>L3 目标达成证据</b><span>课程大纲（含课程目标与支撑关系）</span><em>可选</em></div><div class="optrow"><b>L4 过程性证据</b><span>过程数据列或历史学期成绩</span><em>可选</em></div><div class="optrow"><b>L5 主观证据/纵向</b><span>轻量学情问卷（可选）</span><em>可选</em></div></div><p class="note">当前材料为一份成绩表：可做结果与结构诊断（分布、区分度、分项结构、班级差异），不能据此推断学习动机、参与度、抄袭等无法观测的行为。补充课程大纲可解锁目标达成度；补充过程数据可做过程性归因。</p><details><summary>边界说明（本看板不做什么）</summary><ul class="limits"><li>无题级得分，不能定位到具体知识点/题目</li><li>无过程数据，不能归因到出勤、作业提交等行为</li><li>无课程目标，不能计算课程目标达成度</li><li>样本量与数据质量限制结论强度（见数据质量说明）</li></ul></details></div>
+</div></section>
+<div class="card" style="margin-top:16px"><h3>知识点掌握</h3><table><thead><tr><th>知识点</th><th>平均得分率</th><th>及格率</th><th>与总分 r</th><th>状态</th></tr></thead><tbody><tr class=""><td>K1·基础</td><td>74.40</td><td>93.33</td><td>0.72</td><td>—</td></tr><tr class=""><td>K2·设计</td><td>74.77</td><td>96.67</td><td>0.83</td><td>—</td></tr><tr class=""><td>K4·综合</td><td>75.33</td><td>100</td><td>1.00</td><td>—</td></tr><tr class=""><td>K3·实现</td><td>84.10</td><td>100</td><td>0.83</td><td>—</td></tr></tbody></table><p class="muted" style="font-size:12px">来源：成绩表知识点列；知识点得分不参与加权总分，只用于结构诊断。</p></div>
+
+<section><h2>四、个体学情与分层</h2><div class="kpis"><div class="kpi"><div class="kv">3</div><div class="kl">拔尖</div></div><div class="kpi"><div class="kv">12</div><div class="kl">良好</div></div><div class="kpi"><div class="kv">0</div><div class="kl">达标</div></div><div class="kpi"><div class="kv">15</div><div class="kl">预警</div></div><div class="kpi"><div class="kv">0</div><div class="kl">未纳入</div></div></div><p class="muted" style="font-size:12px;margin-top:10px">共 30 人：纳入加权 30 人、未纳入 0 人；高风险 15 人、中风险 0 人。 下表按风险由高到低取前 12 人；完整逐生画像（分项、标记、建议）见 report.json 的 learners.profiles。</p><div class="card" style="margin-top:10px"><h3>重点关注名单</h3><table><thead><tr><th>组别与共同特征</th><th>人数</th><th>成员（编号·总分/名次）</th><th>统一建议</th></tr></thead><tbody><tr><td>组1：总分低于及格线、平时明显低于班均、实验明显低于班均、期末不及格、分项不均衡</td><td>12人</td><td>S20（45/29）、S27（47/26）、S30（50.80/25）、S22（52/24）、S18（44.40/30）、S29（45.40/28）、S21（46/27）、S17（53.60/21）、S26（56.60/19）、S24（53/22）、S23（57.20/18）、S25（59/16）</td><td>一对一谈话；优先补期末，安排 2 周补偿练习并小测复查</td></tr></tbody></table><p class="note" style="margin-top:10px">画像仅依据成绩与分项结构，不涉及姓名学号；建议用于谈话与补练，不作为处分或标签依据。</p></div></section>
+
+<section><h2>五、发现与处方</h2>
+<p class="muted" style="font-size:12px">每条发现都附证据字段，点“查看证据”可展开；处方是按发现映射的可执行动作，不是泛泛建议；第七章“记录级证据”可逐条核对加权总分。</p>
+<article class="finding high"><div class="tag high">高</div><h3>及格线附近出现堆积</h3><p>5 人（16.67%）总分落在 55-60 分，接近及格线，存在“压线通过/滑落”风险。</p><details><summary>查看证据（2 条，置信度：高）</summary><table class="evi"><thead><tr><th>证据</th><th>数值</th><th>来源字段</th></tr></thead><tbody><tr><td>区间</td><td><code>55-60</code></td><td class="muted">diagnosis.stacking.band</td></tr><tr><td>人数/占比</td><td><code>5 人 / 16.67%</code></td><td class="muted">stacking</td></tr></tbody></table></details><p class="hint">建议动作：对该分段学生做补偿性练习或重测，核查评分尺度</p></article><article class="finding medium"><div class="tag medium">中</div><h3>分布呈双峰，疑似分层</h3><p>检测到双峰（间距38.88分, 谷深100.0%），可能反映班级内存在明显分层或不同教学进度。</p><details><summary>查看证据（1 条，置信度：中）</summary><table class="evi"><thead><tr><th>证据</th><th>数值</th><th>来源字段</th></tr></thead><tbody><tr><td>双峰指标</td><td><code>间距38.88分, 谷深100.0%</code></td><td class="muted">anomalies</td></tr></tbody></table></details><p class="hint">建议动作：按层次设计任务，或核查是否存在合班/重修混入</p></article>
+<h3 style="margin-top:20px">改进处方</h3><table class="rx"><thead><tr><th>对象</th><th>动作</th><th>依据</th><th>验证指标</th><th>时间</th></tr></thead><tbody><tr><td>学生群体</td><td>对及格线附近学生开展补偿性练习/重测，核查评分尺度是否过松</td><td class='muted'>F4：及格线附近出现堆积</td><td>该分段人数占比降至 10% 以下</td><td>下学期</td></tr><tr><td>教学组织</td><td>核查是否合班/重修混入；按层次设计任务</td><td class='muted'>F7：分布呈双峰，疑似分层</td><td>分布单峰化或分层教学记录完整</td><td>下学期</td></tr></tbody></table></section>
+
+
+
+<section><h2>六、What-if 模拟</h2>
+<div class="card"><p class="muted">拖动滑杆或直接输入数值，三项合计达到 100% 时自动重算加权总分、及格率与分布；合计不是 100% 时右侧结果保持上一次并置灰。模拟只改变权重，不改动原始数据；不完整记录始终不参与计算。</p>
+<div class="wi">
+<div><div class="slider"><label for="num-u">平时</label><input type="range" id="sl-u" min="0" max="100" step="1" value="40" data-key="u"><input type="number" class="wnum" id="num-u" min="0" max="100" step="1" value="40"><span class="pct">%</span></div><div class="slider"><label for="num-e">实验</label><input type="range" id="sl-e" min="0" max="100" step="1" value="0" data-key="e" disabled><input type="number" class="wnum" id="num-e" min="0" max="100" step="1" value="0" disabled><span class="pct">%</span></div><div class="slider"><label for="num-f">期末</label><input type="range" id="sl-f" min="0" max="100" step="1" value="60" data-key="f"><input type="number" class="wnum" id="num-f" min="0" max="100" step="1" value="60"><span class="pct">%</span></div><div class="wsum">三项合计 <b id="wsum">100</b>% <span id="wtip" class="muted">调整至 100% 自动重算</span></div><div class="wbtns"><button id="wreset" type="button" class="ghost">重置为本次构成</button></div><p class="note" style="margin-top:10px">拖动或输入只改当前项，不会自动调整其他项；未启用的分项已禁用。</p></div>
+<div class="nums" id="wi-nums">
+<div>参与人数<b id="wi-n">30</b></div><div>平均分<b id="wi-mean">69.68</b></div>
+<div>及格率<b id="wi-pass">50%</b></div><div>优秀率<b id="wi-exc">10%</b></div>
+<div>均分变化<b id="wi-dmean">—</b></div><div>及格率变化<b id="wi-dpass">—</b> 个百分点</div>
+</div>
+</div>
+<svg id="hist-live" viewBox="0 0 560 225" class="chart" role="img" aria-label="模拟分布"><rect x="30" y="200.0" width="34" height="0.0" rx="2" class="bar"></rect><text class="hv" x="47" y="195.0" text-anchor="middle"></text><text x="47" y="215" text-anchor="middle" class="lab">0</text><rect x="82" y="200.0" width="34" height="0.0" rx="2" class="bar"></rect><text class="hv" x="99" y="195.0" text-anchor="middle"></text><text x="99" y="215" text-anchor="middle" class="lab">10</text><rect x="134" y="200.0" width="34" height="0.0" rx="2" class="bar"></rect><text class="hv" x="151" y="195.0" text-anchor="middle"></text><text x="151" y="215" text-anchor="middle" class="lab">20</text><rect x="186" y="200.0" width="34" height="0.0" rx="2" class="bar"></rect><text class="hv" x="203" y="195.0" text-anchor="middle"></text><text x="203" y="215" text-anchor="middle" class="lab">30</text><rect x="238" y="129.2" width="34" height="70.8" rx="2" class="bar"></rect><text class="hv" x="255" y="124.2" text-anchor="middle">5</text><text x="255" y="215" text-anchor="middle" class="lab">40</text><rect x="290" y="58.3" width="34" height="141.7" rx="2" class="bar"></rect><text class="hv" x="307" y="53.3" text-anchor="middle">10</text><text x="307" y="215" text-anchor="middle" class="lab">50</text><rect x="342" y="200.0" width="34" height="0.0" rx="2" class="bar"></rect><text class="hv" x="359" y="195.0" text-anchor="middle"></text><text x="359" y="215" text-anchor="middle" class="lab">60</text><rect x="394" y="200.0" width="34" height="0.0" rx="2" class="bar"></rect><text class="hv" x="411" y="195.0" text-anchor="middle"></text><text x="411" y="215" text-anchor="middle" class="lab">70</text><rect x="446" y="30.0" width="34" height="170.0" rx="2" class="bar"></rect><text class="hv" x="463" y="25.0" text-anchor="middle">12</text><text x="463" y="215" text-anchor="middle" class="lab">80</text><rect x="498" y="157.5" width="34" height="42.5" rx="2" class="bar"></rect><text class="hv" x="515" y="152.5" text-anchor="middle">3</text><text x="515" y="215" text-anchor="middle" class="lab">90</text></svg>
+</div></section>
+
+<section><h2>七、数据质量与证据</h2>
+<div class="grid2"><div class="card"><h3>质量摘要</h3><div class="qsum"><div><b>30</b><span> / 30 条纳入</span></div><span class="pill ok">可用性良好 100.0%</span></div><div class="qsec">范围</div><div class="qlist"><div class="qrow"><span>原始记录</span><b>30 条</b></div><div class="qrow"><span>纳入加权统计</span><b>30 人</b></div></div><div class="qsec">清洗与核对<span>均已处理或标注</span></div><div class="qlist"><div class="qrow"><span>数据清洗</span><b>无需处理</b></div></div></div>
+<div class="card" id="evidence"><h3>记录级证据</h3><p class="muted" style="font-size:12px">按统计口径重算的加权总分；已去除姓名与学号。</p><table class="records"><thead><tr><th>脱敏编号</th><th>班级</th><th>平时</th><th>实验</th><th>期末</th><th>加权总分</th></tr></thead><tbody><tr><td><code>S01</code></td><td>全部</td><td>95</td><td>83</td><td>80</td><td><b>86</b></td></tr><tr><td><code>S02</code></td><td>全部</td><td>96</td><td>86</td><td>87</td><td><b>90.6</b></td></tr><tr><td><code>S03</code></td><td>全部</td><td>88</td><td>84</td><td>83</td><td><b>85</b></td></tr><tr><td><code>S04</code></td><td>全部</td><td>95</td><td>93</td><td>82</td><td><b>87.2</b></td></tr><tr><td><code>S05</code></td><td>全部</td><td>94</td><td>88</td><td>81</td><td><b>86.2</b></td></tr><tr><td><code>S06</code></td><td>全部</td><td>85</td><td>83</td><td>86</td><td><b>85.6</b></td></tr><tr><td><code>S07</code></td><td>全部</td><td>88</td><td>90</td><td>80</td><td><b>83.2</b></td></tr><tr><td><code>S08</code></td><td>全部</td><td>93</td><td>85</td><td>93</td><td><b>93</b></td></tr><tr><td><code>S09</code></td><td>全部</td><td>88</td><td>89</td><td>88</td><td><b>88</b></td></tr><tr><td><code>S10</code></td><td>全部</td><td>97</td><td>95</td><td>80</td><td><b>86.8</b></td></tr><tr><td><code>S11</code></td><td>全部</td><td>97</td><td>94</td><td>85</td><td><b>89.8</b></td></tr><tr><td><code>S12</code></td><td>全部</td><td>96</td><td>88</td><td>90</td><td><b>92.4</b></td></tr><tr><td><code>S13</code></td><td>全部</td><td>89</td><td>84</td><td>86</td><td><b>87.2</b></td></tr><tr><td><code>S14</code></td><td>全部</td><td>97</td><td>87</td><td>83</td><td><b>88.6</b></td></tr><tr><td><code>S15</code></td><td>全部</td><td>86</td><td>88</td><td>83</td><td><b>84.2</b></td></tr><tr><td><code>S16</code></td><td>全部</td><td>86</td><td>81</td><td>39</td><td><b>57.8</b></td></tr><tr><td><code>S17</code></td><td>全部</td><td>83</td><td>71</td><td>34</td><td><b>53.6</b></td></tr><tr><td><code>S18</code></td><td>全部</td><td>78</td><td>82</td><td>22</td><td><b>44.4</b></td></tr><tr><td><code>S19</code></td><td>全部</td><td>84</td><td>81</td><td>38</td><td><b>56.4</b></td></tr><tr><td><code>S20</code></td><td>全部</td><td>81</td><td>72</td><td>21</td><td><b>45</b></td></tr><tr><td><code>S21</code></td><td>全部</td><td>82</td><td>79</td><td>22</td><td><b>46</b></td></tr><tr><td><code>S22</code></td><td>全部</td><td>82</td><td>73</td><td>32</td><td><b>52</b></td></tr><tr><td><code>S23</code></td><td>全部</td><td>83</td><td>84</td><td>40</td><td><b>57.2</b></td></tr><tr><td><code>S24</code></td><td>全部</td><td>86</td><td>75</td><td>31</td><td><b>53</b></td></tr><tr><td><code>S25</code></td><td>全部</td><td>86</td><td>76</td><td>41</td><td><b>59</b></td></tr><tr><td><code>S26</code></td><td>全部</td><td>83</td><td>72</td><td>39</td><td><b>56.6</b></td></tr><tr><td><code>S27</code></td><td>全部</td><td>80</td><td>77</td><td>25</td><td><b>47</b></td></tr><tr><td><code>S28</code></td><td>全部</td><td>89</td><td>82</td><td>28</td><td><b>52.4</b></td></tr><tr><td><code>S29</code></td><td>全部</td><td>82</td><td>80</td><td>21</td><td><b>45.4</b></td></tr><tr><td><code>S30</code></td><td>全部</td><td>82</td><td>71</td><td>30</td><td><b>50.8</b></td></tr></tbody></table></div></div></section>
+
+<footer>依据当前成绩数据生成；结论强度受数据完备度与样本量限制。目标达成度与过程性归因属可选增强，补充课程大纲/过程数据后可重跑，不影响本次结论。</footer>
+</div>
+<script type="application/json" id="dash-data">{"records": [{"i": "S01", "c": "全部", "u": 95.0, "e": 83.0, "f": 80.0}, {"i": "S02", "c": "全部", "u": 96.0, "e": 86.0, "f": 87.0}, {"i": "S03", "c": "全部", "u": 88.0, "e": 84.0, "f": 83.0}, {"i": "S04", "c": "全部", "u": 95.0, "e": 93.0, "f": 82.0}, {"i": "S05", "c": "全部", "u": 94.0, "e": 88.0, "f": 81.0}, {"i": "S06", "c": "全部", "u": 85.0, "e": 83.0, "f": 86.0}, {"i": "S07", "c": "全部", "u": 88.0, "e": 90.0, "f": 80.0}, {"i": "S08", "c": "全部", "u": 93.0, "e": 85.0, "f": 93.0}, {"i": "S09", "c": "全部", "u": 88.0, "e": 89.0, "f": 88.0}, {"i": "S10", "c": "全部", "u": 97.0, "e": 95.0, "f": 80.0}, {"i": "S11", "c": "全部", "u": 97.0, "e": 94.0, "f": 85.0}, {"i": "S12", "c": "全部", "u": 96.0, "e": 88.0, "f": 90.0}, {"i": "S13", "c": "全部", "u": 89.0, "e": 84.0, "f": 86.0}, {"i": "S14", "c": "全部", "u": 97.0, "e": 87.0, "f": 83.0}, {"i": "S15", "c": "全部", "u": 86.0, "e": 88.0, "f": 83.0}, {"i": "S16", "c": "全部", "u": 86.0, "e": 81.0, "f": 39.0}, {"i": "S17", "c": "全部", "u": 83.0, "e": 71.0, "f": 34.0}, {"i": "S18", "c": "全部", "u": 78.0, "e": 82.0, "f": 22.0}, {"i": "S19", "c": "全部", "u": 84.0, "e": 81.0, "f": 38.0}, {"i": "S20", "c": "全部", "u": 81.0, "e": 72.0, "f": 21.0}, {"i": "S21", "c": "全部", "u": 82.0, "e": 79.0, "f": 22.0}, {"i": "S22", "c": "全部", "u": 82.0, "e": 73.0, "f": 32.0}, {"i": "S23", "c": "全部", "u": 83.0, "e": 84.0, "f": 40.0}, {"i": "S24", "c": "全部", "u": 86.0, "e": 75.0, "f": 31.0}, {"i": "S25", "c": "全部", "u": 86.0, "e": 76.0, "f": 41.0}, {"i": "S26", "c": "全部", "u": 83.0, "e": 72.0, "f": 39.0}, {"i": "S27", "c": "全部", "u": 80.0, "e": 77.0, "f": 25.0}, {"i": "S28", "c": "全部", "u": 89.0, "e": 82.0, "f": 28.0}, {"i": "S29", "c": "全部", "u": 82.0, "e": 80.0, "f": 21.0}, {"i": "S30", "c": "全部", "u": 82.0, "e": 71.0, "f": 30.0}], "weights": {"u": 40, "e": 0, "f": 60}, "baseline": {"mean": 69.68, "pass": 50.0, "excellent": 10.0, "std": 18.35, "dist": [0, 0, 0, 0, 5, 10, 0, 0, 12, 3]}}</script>
+
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('dash-data').textContent);
+  const recs = D.records, base = D.baseline;
+  const labels = ['0-9','10-19','20-29','30-39','40-49','50-59','60-69','70-79','80-89','90-100'];
+  const el = id => document.getElementById(id);
+  function readW(){
+    const g = k => { const n = el('num-'+k); return (n && !n.disabled) ? Math.max(0, Math.min(100, Math.round(+n.value||0))) : 0; };
+    return {u:g('u'), e:g('e'), f:g('f')};
+  }
+  function tipFor(w, sum){
+    return sum === 100 ? ('已按 ' + w.u + '/' + w.e + '/' + w.f + ' 自动重算')
+                       : ('当前合计 ' + sum + '%，需为 100% 才能重算');
+  }
+  function syncSum(){
+    const w = readW(), sum = w.u + w.e + w.f;
+    el('wsum').textContent = sum;
+    el('wsum').style.color = sum === 100 ? '#1d7f4f' : '#b42318';
+    el('wtip').textContent = tipFor(w, sum);
+    el('wtip').style.color = sum === 100 ? '#1d7f4f' : '#b42318';
+    const nums = el('wi-nums'); if (nums) nums.classList.toggle('stale', sum !== 100);
+    return w;
+  }
+  function setOne(k, v){
+    v = Math.max(0, Math.min(100, Math.round(+v||0)));
+    if (el('num-'+k).disabled) return;
+    el('num-'+k).value = v; el('sl-'+k).value = v;
+    const w = syncSum();
+    if (w.u + w.e + w.f === 100) update();
+  }
+  function resetW(){
+    const w = D.weights || {u:0,e:0,f:0};
+    ['u','e','f'].forEach(k => { if(!el('num-'+k).disabled){ el('num-'+k).value = w[k]; el('sl-'+k).value = w[k]; } });
+    syncSum(); update();
+  }
+  function weights(){
+    const w = readW(); const sum = w.u + w.e + w.f;
+    if (sum <= 0) return {u:0,e:0,f:0};
+    return {u:w.u/sum*100, e:w.e/sum*100, f:w.f/sum*100};
+  }
+  function compute(){
+    const w = weights();
+    const active = Object.keys(w).filter(k=>w[k]>0);
+    const vals=[];
+    for(const r of recs){
+      let ok=true, sum=0, den=0;
+      for(const k of active){
+        const v=r[k]; if(v===null||v===undefined||v<0||v>100){ ok=false; break; }
+        sum += v*w[k]; den += w[k];
+      }
+      if(ok && den>0) vals.push(sum/den);
+    }
+    vals.sort((a,b)=>a-b);
+    const n=vals.length;
+    const mean = n? vals.reduce((a,b)=>a+b,0)/n : 0;
+    const pass = n? vals.filter(x=>x>=60).length/n*100 : 0;
+    const exc = n? vals.filter(x=>x>=90).length/n*100 : 0;
+    const hist = new Array(10).fill(0);
+    vals.forEach(x=>{ hist[Math.min(9, Math.floor(x/10))]++; });
+    return {n, mean, pass, exc, hist};
+  }
+  function paint(hist, maxc){
+    const bars = document.querySelectorAll('#hist-live rect');
+    bars.forEach((b,i)=>{ const h = maxc? (hist[i]/maxc)*170 : 0; b.setAttribute('y', String(200-h)); b.setAttribute('height', String(h)); b.setAttribute('opacity', hist[i]?1:0.25); });
+    const txt = document.querySelectorAll('#hist-live text.hv');
+    txt.forEach((t,i)=>t.textContent = hist[i]?String(hist[i]):'');
+  }
+  function update(){
+    const r = compute();
+    el('wi-n').textContent = r.n;
+    el('wi-mean').textContent = r.mean.toFixed(2);
+    el('wi-pass').textContent = r.pass.toFixed(1)+'%';
+    el('wi-exc').textContent = r.exc.toFixed(1)+'%';
+    const dm = Math.abs(r.mean - base.mean) < 0.005 ? 0 : (r.mean - base.mean);
+    const dp = Math.abs(r.pass - base.pass) < 0.05 ? 0 : (r.pass - base.pass);
+    el('wi-dmean').textContent = dm.toFixed(2);
+    el('wi-dpass').textContent = dp.toFixed(1);
+    const maxc = Math.max(1, ...r.hist);
+    paint(r.hist, maxc);
+  }
+  ['u','e','f'].forEach(k=>{
+    el('sl-'+k).addEventListener('input', e=> setOne(k, e.target.value));
+    el('num-'+k).addEventListener('input', e=> setOne(k, e.target.value));
+  });
+  el('wreset').addEventListener('click', resetW);
+  syncSum();
+  update();
+})();
+</script>
+
+</body>
+</html>

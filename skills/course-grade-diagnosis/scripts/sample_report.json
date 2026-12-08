@@ -1,0 +1,1481 @@
+{
+  "count": 30,
+  "total_records": 30,
+  "dirty_records_excluded": 0,
+  "data_completeness": "完整",
+  "mean": 69.68,
+  "median": 71.1,
+  "std": 18.35,
+  "min": 44.4,
+  "max": 93.0,
+  "excellent_rate": 10.0,
+  "pass_rate": 50.0,
+  "fail_rate": 50.0,
+  "distribution": {
+    "0-9": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "10-19": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "20-29": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "30-39": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "40-49": {
+      "count": 5,
+      "pct": 16.67
+    },
+    "50-59": {
+      "count": 10,
+      "pct": 33.33
+    },
+    "60-69": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "70-79": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "80-89": {
+      "count": 12,
+      "pct": 40.0
+    },
+    "90-100": {
+      "count": 3,
+      "pct": 10.0
+    }
+  },
+  "parts": {
+    "usual": {
+      "count": 30,
+      "mean": 87.7,
+      "std": 5.78,
+      "min": 78.0,
+      "max": 97.0
+    },
+    "experiment": {
+      "count": 30,
+      "mean": 82.43,
+      "std": 6.74,
+      "min": 71.0,
+      "max": 95.0
+    },
+    "final": {
+      "count": 30,
+      "mean": 57.67,
+      "std": 27.41,
+      "min": 21.0,
+      "max": 93.0
+    }
+  },
+  "difficulty": {
+    "usual_p": 0.88,
+    "experiment_p": 0.82,
+    "final_p": 0.58,
+    "total_p": 0.7
+  },
+  "discrimination": {
+    "method": "upper_lower_27",
+    "basis": "total",
+    "group_n": 8,
+    "high_mean": 89.6,
+    "low_mean": 47.88,
+    "D": 0.42
+  },
+  "missing": {},
+  "dirty_data_appendix": [],
+  "composition_note": null,
+  "weighted_excluded": {
+    "count": 0,
+    "details": [],
+    "note": "加权总分仅对全部构成项齐全且有效的记录计算；分项缺失/越界的记录不参与总分统计"
+  },
+  "duplicate_student_ids": {
+    "count": 0,
+    "details": []
+  },
+  "student_id_issues": {
+    "count": 0,
+    "main_length": 10,
+    "details": []
+  },
+  "duplicate_sequence": {
+    "count": 0,
+    "details": []
+  },
+  "sequence_gaps": {
+    "count": 0,
+    "duplicate_count": 0,
+    "missing": [],
+    "details": [],
+    "min": null,
+    "max": null,
+    "record_count": 0,
+    "note": "序号不连续：可能存在删行、重复序号或序号录入错误；请结合班级名单核对"
+  },
+  "total_consistency": {
+    "checked": false,
+    "reason": "数据中无总成绩列",
+    "note": "本报告以分项加权重算值为准，不使用原始总成绩列"
+  },
+  "name_issues": {
+    "count": 0,
+    "details": []
+  },
+  "anomalies": [
+    {
+      "type": "不及格率预警",
+      "value": 50.0,
+      "threshold": ">15.0%",
+      "basis": "通行预警口径"
+    },
+    {
+      "type": "平时-期末均值差预警",
+      "value": 30.03,
+      "threshold": ">15分",
+      "basis": "教学一致性经验口径"
+    },
+    {
+      "type": "双峰分布预警",
+      "value": "间距38.88分, 谷深100.0%",
+      "threshold": "间距≥20分且谷深≥30.0%",
+      "basis": "分布形态经验口径"
+    }
+  ],
+  "timestamp": "2026-11-09T13:27:45",
+  "script_version": "9.0.7",
+  "knowledge": {
+    "available": true,
+    "source": "成绩表知识点列",
+    "sources": [
+      "成绩表知识点列"
+    ],
+    "items": [
+      {
+        "name": "K1·基础",
+        "id": "K1",
+        "n": 30,
+        "mean": 74.4,
+        "std": 11.29,
+        "min": 46.0,
+        "max": 88.0,
+        "pass_rate": 93.33,
+        "by_class": {
+          "（未分班）": 74.4
+        },
+        "r": 0.718,
+        "gap_vs_overall": 4.72,
+        "weak": false,
+        "weak_count": 2,
+        "weak_sids": [
+          "BB20240019",
+          "BB20240028"
+        ],
+        "weak_students": [
+          "S19",
+          "S28"
+        ]
+      },
+      {
+        "name": "K2·设计",
+        "id": "K2",
+        "n": 30,
+        "mean": 74.77,
+        "std": 9.65,
+        "min": 53.0,
+        "max": 88.0,
+        "pass_rate": 96.67,
+        "by_class": {
+          "（未分班）": 74.77
+        },
+        "r": 0.826,
+        "gap_vs_overall": 5.09,
+        "weak": false,
+        "weak_count": 1,
+        "weak_sids": [
+          "BB20240023"
+        ],
+        "weak_students": [
+          "S23"
+        ]
+      },
+      {
+        "name": "K4·综合",
+        "id": "K4",
+        "n": 30,
+        "mean": 75.33,
+        "std": 8.25,
+        "min": 64.0,
+        "max": 86.0,
+        "pass_rate": 100.0,
+        "by_class": {
+          "（未分班）": 75.33
+        },
+        "r": 0.996,
+        "gap_vs_overall": 5.65,
+        "weak": false,
+        "weak_count": 0,
+        "weak_sids": [],
+        "weak_students": []
+      },
+      {
+        "name": "K3·实现",
+        "id": "K3",
+        "n": 30,
+        "mean": 84.1,
+        "std": 1.81,
+        "min": 81.0,
+        "max": 87.0,
+        "pass_rate": 100.0,
+        "by_class": {
+          "（未分班）": 84.1
+        },
+        "r": 0.827,
+        "gap_vs_overall": 14.42,
+        "weak": false,
+        "weak_count": 0,
+        "weak_sids": [],
+        "weak_students": []
+      }
+    ],
+    "weak": [],
+    "note": "知识点得分按列/长表直接统计，不做题级推断；薄弱判定：均分<60 或低于总体均分10分以上。"
+  },
+  "process": {
+    "available": false,
+    "reason": "未发现过程性数据列（出勤率/缺勤次数/作业均分/作业提交率/实验完成度）"
+  },
+  "learners": {
+    "count": 30,
+    "class_label": "",
+    "components": {
+      "usual": {
+        "mean": 87.7,
+        "std": 5.78
+      },
+      "experiment": {
+        "mean": 82.43,
+        "std": 6.74
+      },
+      "final": {
+        "mean": 57.67,
+        "std": 27.41
+      }
+    },
+    "tiers": [
+      {
+        "name": "拔尖",
+        "count": 3,
+        "ids": [
+          "S02",
+          "S08",
+          "S12"
+        ]
+      },
+      {
+        "name": "良好",
+        "count": 12,
+        "ids": [
+          "S01",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S09",
+          "S10",
+          "S11",
+          "S13",
+          "S14",
+          "S15"
+        ]
+      },
+      {
+        "name": "达标",
+        "count": 0,
+        "ids": []
+      },
+      {
+        "name": "预警",
+        "count": 15,
+        "ids": [
+          "S16",
+          "S17",
+          "S18",
+          "S19",
+          "S20",
+          "S21",
+          "S22",
+          "S23",
+          "S24",
+          "S25",
+          "S26",
+          "S27",
+          "S28",
+          "S29",
+          "S30"
+        ]
+      },
+      {
+        "name": "未纳入",
+        "count": 0,
+        "ids": []
+      }
+    ],
+    "watchlist": [
+      {
+        "id": "S20",
+        "class": "",
+        "record": 20,
+        "student_id": "BB20240020",
+        "total": 45.0,
+        "rank": 29,
+        "percentile": 96.7,
+        "level": "预警",
+        "risk": 90,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 81.0,
+          "实验": 72.0,
+          "期末": 21.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S27",
+        "class": "",
+        "record": 27,
+        "student_id": "BB20240027",
+        "total": 47.0,
+        "rank": 26,
+        "percentile": 86.7,
+        "level": "预警",
+        "risk": 90,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 80.0,
+          "实验": 77.0,
+          "期末": 25.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S30",
+        "class": "",
+        "record": 30,
+        "student_id": "BB20240030",
+        "total": 50.8,
+        "rank": 25,
+        "percentile": 83.3,
+        "level": "预警",
+        "risk": 90,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 82.0,
+          "实验": 71.0,
+          "期末": 30.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S22",
+        "class": "",
+        "record": 22,
+        "student_id": "BB20240022",
+        "total": 52.0,
+        "rank": 24,
+        "percentile": 80.0,
+        "level": "预警",
+        "risk": 90,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 82.0,
+          "实验": 73.0,
+          "期末": 32.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S18",
+        "class": "",
+        "record": 18,
+        "student_id": "BB20240018",
+        "total": 44.4,
+        "rank": 30,
+        "percentile": 100.0,
+        "level": "预警",
+        "risk": 84,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 78.0,
+          "实验": 82.0,
+          "期末": 22.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S29",
+        "class": "",
+        "record": 29,
+        "student_id": "BB20240029",
+        "total": 45.4,
+        "rank": 28,
+        "percentile": 93.3,
+        "level": "预警",
+        "risk": 84,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 82.0,
+          "实验": 80.0,
+          "期末": 21.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S21",
+        "class": "",
+        "record": 21,
+        "student_id": "BB20240021",
+        "total": 46.0,
+        "rank": 27,
+        "percentile": 90.0,
+        "level": "预警",
+        "risk": 84,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 82.0,
+          "实验": 79.0,
+          "期末": 22.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S17",
+        "class": "",
+        "record": 17,
+        "student_id": "BB20240017",
+        "total": 53.6,
+        "rank": 21,
+        "percentile": 70.0,
+        "level": "预警",
+        "risk": 80,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 83.0,
+          "实验": 71.0,
+          "期末": 34.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S26",
+        "class": "",
+        "record": 26,
+        "student_id": "BB20240026",
+        "total": 56.6,
+        "rank": 19,
+        "percentile": 63.3,
+        "level": "预警",
+        "risk": 80,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 83.0,
+          "实验": 72.0,
+          "期末": 39.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S24",
+        "class": "",
+        "record": 24,
+        "student_id": "BB20240024",
+        "total": 53.0,
+        "rank": 22,
+        "percentile": 73.3,
+        "level": "预警",
+        "risk": 74,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 86.0,
+          "实验": 75.0,
+          "期末": 31.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S23",
+        "class": "",
+        "record": 23,
+        "student_id": "BB20240023",
+        "total": 57.2,
+        "rank": 18,
+        "percentile": 60.0,
+        "level": "预警",
+        "risk": 74,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 83.0,
+          "实验": 84.0,
+          "期末": 40.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S25",
+        "class": "",
+        "record": 25,
+        "student_id": "BB20240025",
+        "total": 59.0,
+        "rank": 16,
+        "percentile": 53.3,
+        "level": "预警",
+        "risk": 74,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 86.0,
+          "实验": 76.0,
+          "期末": 41.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "S01",
+        "class": "",
+        "record": 1,
+        "student_id": "BB20240001",
+        "total": 86.0,
+        "rank": 11,
+        "percentile": 36.7,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 95.0,
+          "实验": 83.0,
+          "期末": 80.0
+        },
+        "advice": "稳住优势，补期末的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S02",
+        "class": "",
+        "record": 2,
+        "student_id": "BB20240002",
+        "total": 90.6,
+        "rank": 3,
+        "percentile": 10.0,
+        "level": "拔尖",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 96.0,
+          "实验": 86.0,
+          "期末": 87.0
+        },
+        "advice": "保持挑战任务（拓展题/竞赛/项目），避免重复性训练"
+      },
+      {
+        "id": "S03",
+        "class": "",
+        "record": 3,
+        "student_id": "BB20240003",
+        "total": 85.0,
+        "rank": 13,
+        "percentile": 43.3,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 88.0,
+          "实验": 84.0,
+          "期末": 83.0
+        },
+        "advice": "稳住优势，补期末的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S04",
+        "class": "",
+        "record": 4,
+        "student_id": "BB20240004",
+        "total": 87.2,
+        "rank": 7,
+        "percentile": 23.3,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 95.0,
+          "实验": 93.0,
+          "期末": 82.0
+        },
+        "advice": "稳住优势，补期末的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S05",
+        "class": "",
+        "record": 5,
+        "student_id": "BB20240005",
+        "total": 86.2,
+        "rank": 10,
+        "percentile": 33.3,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 94.0,
+          "实验": 88.0,
+          "期末": 81.0
+        },
+        "advice": "稳住优势，补期末的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S06",
+        "class": "",
+        "record": 6,
+        "student_id": "BB20240006",
+        "total": 85.6,
+        "rank": 12,
+        "percentile": 40.0,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 85.0,
+          "实验": 83.0,
+          "期末": 86.0
+        },
+        "advice": "稳住优势，补实验的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S07",
+        "class": "",
+        "record": 7,
+        "student_id": "BB20240007",
+        "total": 83.2,
+        "rank": 15,
+        "percentile": 50.0,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 88.0,
+          "实验": 90.0,
+          "期末": 80.0
+        },
+        "advice": "稳住优势，补期末的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S08",
+        "class": "",
+        "record": 8,
+        "student_id": "BB20240008",
+        "total": 93.0,
+        "rank": 1,
+        "percentile": 3.3,
+        "level": "拔尖",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 93.0,
+          "实验": 85.0,
+          "期末": 93.0
+        },
+        "advice": "保持挑战任务（拓展题/竞赛/项目），避免重复性训练"
+      },
+      {
+        "id": "S09",
+        "class": "",
+        "record": 9,
+        "student_id": "BB20240009",
+        "total": 88.0,
+        "rank": 6,
+        "percentile": 20.0,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 88.0,
+          "实验": 89.0,
+          "期末": 88.0
+        },
+        "advice": "稳住优势，补平时的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S10",
+        "class": "",
+        "record": 10,
+        "student_id": "BB20240010",
+        "total": 86.8,
+        "rank": 9,
+        "percentile": 30.0,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 97.0,
+          "实验": 95.0,
+          "期末": 80.0
+        },
+        "advice": "稳住优势，补期末的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S11",
+        "class": "",
+        "record": 11,
+        "student_id": "BB20240011",
+        "total": 89.8,
+        "rank": 4,
+        "percentile": 13.3,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 97.0,
+          "实验": 94.0,
+          "期末": 85.0
+        },
+        "advice": "稳住优势，补期末的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S12",
+        "class": "",
+        "record": 12,
+        "student_id": "BB20240012",
+        "total": 92.4,
+        "rank": 2,
+        "percentile": 6.7,
+        "level": "拔尖",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 96.0,
+          "实验": 88.0,
+          "期末": 90.0
+        },
+        "advice": "保持挑战任务（拓展题/竞赛/项目），避免重复性训练"
+      },
+      {
+        "id": "S13",
+        "class": "",
+        "record": 13,
+        "student_id": "BB20240013",
+        "total": 87.2,
+        "rank": 7,
+        "percentile": 23.3,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 89.0,
+          "实验": 84.0,
+          "期末": 86.0
+        },
+        "advice": "稳住优势，补实验的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S14",
+        "class": "",
+        "record": 14,
+        "student_id": "BB20240014",
+        "total": 88.6,
+        "rank": 5,
+        "percentile": 16.7,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 97.0,
+          "实验": 87.0,
+          "期末": 83.0
+        },
+        "advice": "稳住优势，补期末的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S15",
+        "class": "",
+        "record": 15,
+        "student_id": "BB20240015",
+        "total": 84.2,
+        "rank": 14,
+        "percentile": 46.7,
+        "level": "良好",
+        "risk": 0,
+        "risk_label": "低",
+        "flags": [],
+        "components": {
+          "平时": 86.0,
+          "实验": 88.0,
+          "期末": 83.0
+        },
+        "advice": "稳住优势，补期末的薄弱点，冲击高分段"
+      },
+      {
+        "id": "S16",
+        "class": "",
+        "record": 16,
+        "student_id": "BB20240016",
+        "total": 57.8,
+        "rank": 17,
+        "percentile": 56.7,
+        "level": "预警",
+        "risk": 68,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 86.0,
+          "实验": 81.0,
+          "期末": 39.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S17",
+        "class": "",
+        "record": 17,
+        "student_id": "BB20240017",
+        "total": 53.6,
+        "rank": 21,
+        "percentile": 70.0,
+        "level": "预警",
+        "risk": 80,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 83.0,
+          "实验": 71.0,
+          "期末": 34.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S18",
+        "class": "",
+        "record": 18,
+        "student_id": "BB20240018",
+        "total": 44.4,
+        "rank": 30,
+        "percentile": 100.0,
+        "level": "预警",
+        "risk": 84,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 78.0,
+          "实验": 82.0,
+          "期末": 22.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S19",
+        "class": "",
+        "record": 19,
+        "student_id": "BB20240019",
+        "total": 56.4,
+        "rank": 20,
+        "percentile": 66.7,
+        "level": "预警",
+        "risk": 68,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 84.0,
+          "实验": 81.0,
+          "期末": 38.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S20",
+        "class": "",
+        "record": 20,
+        "student_id": "BB20240020",
+        "total": 45.0,
+        "rank": 29,
+        "percentile": 96.7,
+        "level": "预警",
+        "risk": 90,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 81.0,
+          "实验": 72.0,
+          "期末": 21.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S21",
+        "class": "",
+        "record": 21,
+        "student_id": "BB20240021",
+        "total": 46.0,
+        "rank": 27,
+        "percentile": 90.0,
+        "level": "预警",
+        "risk": 84,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 82.0,
+          "实验": 79.0,
+          "期末": 22.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S22",
+        "class": "",
+        "record": 22,
+        "student_id": "BB20240022",
+        "total": 52.0,
+        "rank": 24,
+        "percentile": 80.0,
+        "level": "预警",
+        "risk": 90,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 82.0,
+          "实验": 73.0,
+          "期末": 32.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S23",
+        "class": "",
+        "record": 23,
+        "student_id": "BB20240023",
+        "total": 57.2,
+        "rank": 18,
+        "percentile": 60.0,
+        "level": "预警",
+        "risk": 74,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 83.0,
+          "实验": 84.0,
+          "期末": 40.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S24",
+        "class": "",
+        "record": 24,
+        "student_id": "BB20240024",
+        "total": 53.0,
+        "rank": 22,
+        "percentile": 73.3,
+        "level": "预警",
+        "risk": 74,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 86.0,
+          "实验": 75.0,
+          "期末": 31.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S25",
+        "class": "",
+        "record": 25,
+        "student_id": "BB20240025",
+        "total": 59.0,
+        "rank": 16,
+        "percentile": 53.3,
+        "level": "预警",
+        "risk": 74,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 86.0,
+          "实验": 76.0,
+          "期末": 41.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S26",
+        "class": "",
+        "record": 26,
+        "student_id": "BB20240026",
+        "total": 56.6,
+        "rank": 19,
+        "percentile": 63.3,
+        "level": "预警",
+        "risk": 80,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 83.0,
+          "实验": 72.0,
+          "期末": 39.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S27",
+        "class": "",
+        "record": 27,
+        "student_id": "BB20240027",
+        "total": 47.0,
+        "rank": 26,
+        "percentile": 86.7,
+        "level": "预警",
+        "risk": 90,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 80.0,
+          "实验": 77.0,
+          "期末": 25.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S28",
+        "class": "",
+        "record": 28,
+        "student_id": "BB20240028",
+        "total": 52.4,
+        "rank": 23,
+        "percentile": 76.7,
+        "level": "预警",
+        "risk": 68,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 89.0,
+          "实验": 82.0,
+          "期末": 28.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S29",
+        "class": "",
+        "record": 29,
+        "student_id": "BB20240029",
+        "total": 45.4,
+        "rank": 28,
+        "percentile": 93.3,
+        "level": "预警",
+        "risk": 84,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 82.0,
+          "实验": 80.0,
+          "期末": 21.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      },
+      {
+        "id": "S30",
+        "class": "",
+        "record": 30,
+        "student_id": "BB20240030",
+        "total": 50.8,
+        "rank": 25,
+        "percentile": 83.3,
+        "level": "预警",
+        "risk": 90,
+        "risk_label": "高",
+        "flags": [
+          "总分低于及格线",
+          "平时明显低于班均",
+          "实验明显低于班均",
+          "期末不及格",
+          "分项不均衡"
+        ],
+        "components": {
+          "平时": 82.0,
+          "实验": 71.0,
+          "期末": 30.0
+        },
+        "advice": "一对一谈话；优先补期末，安排 2 周补偿练习并小测复查"
+      }
+    ],
+    "summary": {
+      "n_profiles": 30,
+      "n_included": 30,
+      "n_excluded": 0,
+      "n_high_risk": 15,
+      "n_medium_risk": 0,
+      "n_fail": 15,
+      "n_excellent": 3,
+      "mean": 69.68
+    },
+    "note": "画像按“总分 + 分项短板 + 临界/均衡”规则生成；未纳入加权的记录单列，不计排名。"
+  },
+  "diagnosis": {
+    "readiness": {
+      "level": 2,
+      "label": "L2 结构诊断",
+      "layers": [
+        {
+          "id": "L1",
+          "name": "结果性证据",
+          "source": "成绩表（总分/分项）",
+          "status": "available"
+        },
+        {
+          "id": "L2",
+          "name": "结构性证据",
+          "source": "分项成绩 + 知识点得分",
+          "status": "available"
+        },
+        {
+          "id": "L3",
+          "name": "目标达成证据",
+          "source": "课程大纲/课程目标",
+          "status": "missing",
+          "need": "课程大纲（含课程目标与支撑关系）"
+        },
+        {
+          "id": "L4",
+          "name": "过程性证据",
+          "source": "作业/考勤/实验完成度",
+          "status": "missing",
+          "need": "过程数据列或历史学期成绩"
+        },
+        {
+          "id": "L5",
+          "name": "主观证据/纵向",
+          "source": "学情问卷/访谈；历史学期成绩",
+          "status": "missing",
+          "need": "轻量学情问卷（可选）"
+        }
+      ],
+      "statement": "当前材料为一份成绩表：可做结果与结构诊断（分布、区分度、分项结构、班级差异），不能据此推断学习动机、参与度、抄袭等无法观测的行为。补充课程大纲可解锁目标达成度；补充过程数据可做过程性归因。",
+      "limits": [
+        "无题级得分，不能定位到具体知识点/题目",
+        "无过程数据，不能归因到出勤、作业提交等行为",
+        "无课程目标，不能计算课程目标达成度",
+        "样本量与数据质量限制结论强度（见数据质量说明）"
+      ]
+    },
+    "components": [
+      {
+        "key": "usual",
+        "label": "平时",
+        "pct": 40,
+        "count": 30,
+        "mean": 87.7,
+        "std": 5.78,
+        "min": 78.0,
+        "max": 97.0,
+        "r_total": 0.844,
+        "r_label": "强",
+        "r_grade": "良好"
+      },
+      {
+        "key": "final",
+        "label": "期末",
+        "pct": 60,
+        "count": 30,
+        "mean": 57.67,
+        "std": 27.41,
+        "min": 21.0,
+        "max": 93.0,
+        "r_total": 0.997,
+        "r_label": "强",
+        "r_grade": "良好"
+      }
+    ],
+    "correlation": {
+      "labels": [
+        "平时",
+        "期末",
+        "总分"
+      ],
+      "values": [
+        [
+          1.0,
+          0.801,
+          0.844
+        ],
+        [
+          0.801,
+          1.0,
+          0.997
+        ],
+        [
+          0.844,
+          0.997,
+          1.0
+        ]
+      ],
+      "n": 30
+    },
+    "stacking": {
+      "band": "55-60",
+      "count": 5,
+      "pct": 16.67,
+      "hit": true,
+      "threshold": "人数≥3 且占比≥10%"
+    },
+    "shape": {
+      "skew": -0.074,
+      "kurtosis": -1.807,
+      "label": "近似对称"
+    },
+    "class_effect": null,
+    "findings": [
+      {
+        "id": "F4",
+        "layer": "L2",
+        "severity": "high",
+        "title": "及格线附近出现堆积",
+        "claim": "5 人（16.67%）总分落在 55-60 分，接近及格线，存在“压线通过/滑落”风险。",
+        "evidence": [
+          {
+            "label": "区间",
+            "value": "55-60",
+            "source": "diagnosis.stacking.band"
+          },
+          {
+            "label": "人数/占比",
+            "value": "5 人 / 16.67%",
+            "source": "stacking"
+          }
+        ],
+        "confidence": "高",
+        "action_hint": "对该分段学生做补偿性练习或重测，核查评分尺度"
+      },
+      {
+        "id": "F7",
+        "layer": "L2",
+        "severity": "medium",
+        "title": "分布呈双峰，疑似分层",
+        "claim": "检测到双峰（间距38.88分, 谷深100.0%），可能反映班级内存在明显分层或不同教学进度。",
+        "evidence": [
+          {
+            "label": "双峰指标",
+            "value": "间距38.88分, 谷深100.0%",
+            "source": "anomalies"
+          }
+        ],
+        "confidence": "中",
+        "action_hint": "按层次设计任务，或核查是否存在合班/重修混入"
+      }
+    ],
+    "prescriptions": [
+      {
+        "id": "P-F4",
+        "target": "学生群体",
+        "action": "对及格线附近学生开展补偿性练习/重测，核查评分尺度是否过松",
+        "basis": "F4：及格线附近出现堆积",
+        "metric": "该分段人数占比降至 10% 以下",
+        "timeline": "下学期"
+      },
+      {
+        "id": "P-F7",
+        "target": "教学组织",
+        "action": "核查是否合班/重修混入；按层次设计任务",
+        "basis": "F7：分布呈双峰，疑似分层",
+        "metric": "分布单峰化或分层教学记录完整",
+        "timeline": "下学期"
+      }
+    ],
+    "n_complete": 30
+  },
+  "config": {
+    "usual_pct": 40,
+    "experiment_pct": 0,
+    "final_pct": 60
+  },
+  "mode": "single_class",
+  "class_label": "",
+  "course_name": "数据结构",
+  "course_name_source": "数据文件标题行",
+  "aux_rows_skipped": 0,
+  "normalization": {
+    "fullwidth_normalized": 0,
+    "percent_normalized": 0
+  },
+  "non_numeric": {
+    "count": 0,
+    "samples": []
+  }
+}
